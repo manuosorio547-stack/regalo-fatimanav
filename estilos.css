@@ -597,3 +597,17 @@ body.pagina-arbol {
     }
 
 }
+
+html,
+body {
+    height: auto !important;
+    min-height: 100vh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: pan-y;
+}
+
+main {
+    height: auto !important;
+    overflow: visible !important;
+}
