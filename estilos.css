@@ -1,0 +1,599 @@
+
+/* Diseño general */
+
+body {
+    background-color: #ffeaf2;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Título principal */
+
+h1 {
+    color: #d85b91;
+    font-size: 35px;
+}
+
+/* Mensaje inicial */
+
+p {
+    color: #76566a;
+    font-size: 17px;
+}
+
+/* Botón */
+
+button {
+    background-color: #f28ab5;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #d85b91;
+    transform: scale(1.05);
+}
+
+/* Carta */
+
+#carta {
+    background-color: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8a6c2;
+    animation: aparecer 1s ease;
+}
+
+/* Animación */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MENÚ PRINCIPAL */
+
+nav {
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* SECCIONES */
+
+main section {
+    background-color: white;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8a6c2;
+}
+
+main section h2 {
+    color: #d85b91;
+}
+
+/* BOTONES DEL MENÚ */
+
+nav button {
+    font-size: 14px;
+    padding: 12px 18px;
+}
+
+
+
+canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.72);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Texto "Feliz Navidad" con aparición letra por letra */
+    .greeting {
+      position: absolute;
+      bottom: 15%;
+      left: 6%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .greeting h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.8rem, 8.5vw, 7.2rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: #fff7e6;
+      text-shadow:
+        0 0 10px rgba(255, 232, 175, 0.95),
+        0 0 26px rgba(255, 198, 95, 0.7),
+        0 0 55px rgba(255, 150, 70, 0.35);
+    }
+
+    .greeting .line {
+      display: block;
+    }
+
+    .greeting .line-navidad {
+      padding-left: 0.55em;
+    }
+
+    .greeting .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(22px) scale(0.92);
+      filter: blur(6px);
+      animation: charReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .greeting .space {
+      display: inline-block;
+      width: 0.32em;
+    }
+
+    @keyframes charReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.92);
+        filter: blur(6px);
+      }
+      70% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Barra inferior de controles */
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      right: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(18, 14, 26, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      z-index: 10;
+      opacity: 0;
+      animation: barIn 1s ease-out 1.4s forwards;
+    }
+
+    @keyframes barIn {
+      to { opacity: 1; }
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .controls button:hover,
+    .controls button.active {
+      background: rgba(255, 215, 130, 0.2);
+      color: #ffe29a;
+    }
+
+    /* Menú "Más" */
+    .more-menu {
+      position: absolute;
+      bottom: 68px;
+      right: 22px;
+      background: rgba(18, 14, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 20;
+      min-width: 170px;
+    }
+
+    .more-menu.open {
+      display: flex;
+    }
+
+    .more-menu button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .more-menu button:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(20, 15, 30, 0.85);
+      border: 1px solid rgba(255, 216, 138, 0.35);
+      color: #ffe8b3;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .greeting {
+        bottom: 19%;
+        left: 6%;
+      }
+      .controls {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 14px;
+        width: max-content;
+        max-width: 95vw;
+        justify-content: center;
+      }
+      .more-menu {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 78px;
+      }
+    }
+
+
+/* =================================
+   DISEÑO RESPONSIVO - PÁGINA PRINCIPAL
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ENCABEZADO */
+
+header {
+    width: 100%;
+    text-align: center;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px;
+}
+
+nav button {
+    max-width: 100%;
+}
+
+/* CONTENIDO */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+main section {
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: clamp(15px, 4vw, 30px);
+}
+
+/* IMÁGENES Y ELEMENTOS */
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav button {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+}
+
+/* TELÉFONOS */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: clamp(24px, 7vw, 32px);
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    nav button {
+        width: 100%;
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    main section {
+        padding: 18px 12px;
+        border-radius: 16px;
+    }
+
+    #escenarioCopito {
+        height: 380px;
+    }
+
+    #panelCopito {
+        padding: 15px 8px;
+    }
+
+}
+
+
+/* =================================
+   ÁRBOL NAVIDEÑO - PANTALLA COMPLETA
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body.pagina-arbol {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body.pagina-arbol {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #080b12;
+    color: white;
+    position: relative;
+}
+
+/* CANVAS DE PARTÍCULAS */
+
+#scene {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* BARRA SUPERIOR */
+
+.top-bar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* SALUDO NAVIDEÑO */
+
+.greeting {
+    position: absolute;
+    z-index: 2;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 40%;
+    font-size: clamp(35px, 6vw, 85px);
+    text-align: center;
+}
+
+/* CONTROLES */
+
+.controls {
+    position: absolute;
+    z-index: 5;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 700px);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* MENÚ */
+
+.more-menu {
+    position: relative;
+    z-index: 6;
+    max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    .greeting {
+        left: 3%;
+        top: 18%;
+        transform: none;
+        max-width: 94%;
+        width: 94%;
+        font-size: clamp(35px, 9vw, 58px);
+    }
+
+    .top-bar {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+
+    .controls {
+        bottom: 15px;
+        width: 94%;
+        gap: 7px;
+    }
+
+}
+
+/* TELÉFONOS PEQUEÑOS */
+
+@media (max-width: 480px) {
+
+    .greeting {
+        top: 15%;
+        font-size: clamp(32px, 10vw, 46px);
+        max-width: 100%;
+    }
+
+    .top-bar {
+        font-size: 12px;
+    }
+
+    .controls {
+        bottom: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .controls button {
+        width: 100%;
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+}
+
+/* TELÉFONOS MUY ESTRECHOS */
+
+@media (max-width: 350px) {
+
+    .greeting {
+        font-size: 30px;
+    }
+
+    .controls {
+        gap: 5px;
+    }
+
+    .controls button {
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+}
