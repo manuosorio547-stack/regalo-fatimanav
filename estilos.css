@@ -598,13 +598,36 @@ body.pagina-arbol {
 
 }
 
-html,
+/* PERMITIR DESPLAZAMIENTO VERTICAL */
+
+html {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
 body {
-    height: auto !important;
+    height: auto;
     min-height: 100vh;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: pan-y;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* PERMITIR QUE LA CARTA CREZCA */
+
+#contenidoCarta {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
 }
 
 main {
